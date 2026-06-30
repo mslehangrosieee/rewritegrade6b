@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Thi Tiếng Anh Toàn Diện - Ms Lê Hằng English</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- THIẾT KẾ ĐỒ HỌA THEO CHUẨN ẢNH MẪU IMAGE_55B414.JPG --- */
+        :root {
+            --primary-bg: #29bca3;
+            --primary-gradient-end: #23a18b;
+            --purple-theme: #8e44ad;
+            --correct-color: #00D26A;
+            --correct-shadow: #00A050;
+            --wrong-color: #FF4757;
+            --wrong-shadow: #D63031;
+            --text-main: #2D3436;
+            --card-white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Nền loang xanh ngọc kèm vân họa tiết chấm bi tròn chuyển dịch mượt mà */
+        body {
+            background: linear-gradient(135deg, var(--primary-bg), var(--primary-gradient-end));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='3' fill='rgba(255,255,255,0.18)'/%3E%3C/svg%3E");
+            background-size: 35px 35px;
+            pointer-events: none;
+            animation: backgroundFloat 25s linear infinite;
+        }
+
+        @keyframes backgroundFloat {
+            0% { background-position: 0px 0px; }
+            100% { background-position: 70px 140px; }
+        }
+
+        .main-wrapper {
+            width: 100%;
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        /* Khung tên Giáo viên nhỏ nhắn đặt ở trọng tâm phía trên cùng */
+        .teacher-badge-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .teacher-badge {
+            background-color: #FFFFFF;
+            color: #8352cb;
+            font-weight: 900;
+            font-size: 0.9rem;
+            padding: 8px 24px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Khung lời nhắc nhở học tập viền đứt sắc nét giống hệt ảnh mẫu */
+        .warning-container {
+            background-color: #ffe699;
+            border: 3px dashed #f5b041;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 6px 0 rgba(245, 176, 65, 0.4);
+        }
+
+        .warning-container h3 {
+            color: #b71c1c;
+            font-size: 1.15rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .warning-container p {
+            color: #2D3436;
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .warning-container .focus-tag {
+            color: #b71c1c;
+            display: block;
+            margin-top: 6px;
+            font-style: italic;
+            font-weight: 900;
+        }
+
+        /* Thẻ chứa câu hỏi dạng Card bo góc rộng */
+        .quiz-card {
+            background-color: var(--card-white);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .index-badge {
+            background-color: var(--purple-theme);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        /* Lưới hiển thị các nút lựa chọn 3D dày dặn */
+        .answers-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .answer-button {
+            background-color: #f8f9fa;
+            border: 2px solid #e2e8f0;
+            border-bottom: 6px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.1s ease;
+            position: relative;
+        }
+
+        .answer-button:hover {
+            transform: translateY(-2px);
+            background-color: #ffffff;
+        }
+
+        .answer-button:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        /* Phong cách trạng thái đúng và sai sau khi click lập tức */
+        .answer-button.state-correct {
+            background-color: var(--correct-color) !important;
+            border-color: var(--correct-shadow) !important;
+            border-bottom: 6px solid #008744 !important;
+            color: white !important;
+        }
+
+        .answer-button.state-wrong {
+            background-color: var(--wrong-color) !important;
+            border-color: var(--wrong-shadow) !important;
+            border-bottom: 6px solid #b31e2b !important;
+            color: white !important;
+        }
+
+        /* Khung giải thích học thuật siêu chi tiết màu be nhạt */
+        .explanation-panel {
+            display: none;
+            margin-top: 25px;
+            background-color: #fffdf2;
+            border: 2px dashed #f1e4b3;
+            border-radius: 16px;
+            padding: 20px;
+            animation: fadeInSlide 0.4s ease-out forwards;
+        }
+
+        .explanation-panel h4 {
+            color: #b37d14;
+            font-weight: 900;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .explanation-body {
+            font-size: 0.95rem;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .explanation-body ul {
+            list-style-type: none;
+            padding-left: 5px;
+            margin: 8px 0;
+        }
+
+        .explanation-body li {
+            margin-bottom: 4px;
+        }
+
+        /* Cụm nút nộp bài tổng kết cuối trang */
+        .action-container {
+            text-align: center;
+            margin: 45px 0 25px;
+        }
+
+        .submit-all-btn {
+            background-color: #e67e22;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 900;
+            padding: 16px 45px;
+            border: none;
+            border-radius: 25px;
+            border-bottom: 6px solid #d35400;
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow: 0 8px 20px rgba(230, 126, 34, 0.3);
+        }
+
+        .submit-all-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .submit-all-btn:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        /* Hộp thoại Popup kết quả điểm số */
+        .modal-mask {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 28px;
+            padding: 35px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            animation: popScale 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .modal-score {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--purple-theme);
+            margin: 15px 0;
+        }
+
+        .modal-advice {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2D3436;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .modal-restart-btn {
+            background-color: var(--purple-theme);
+            color: white;
+            border: none;
+            border-bottom: 4px solid #6c3483;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+
+        /* Các hiệu ứng Animation bổ trợ kỹ thuật */
+        .shake-node {
+            animation: shakeWidget 0.4s ease;
+        }
+
+        @keyframes shakeWidget {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popScale {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        #canvas-confetti {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-confetti"></canvas>
+
+    <div class="main-wrapper">
+        <div class="teacher-badge-container">
+            <h2 class="teacher-badge">Giáo viên tạo: Ms Lê Hằng English</h2>
+        </div>
+
+        <div class="warning-container">
+            <h3>⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</h3>
+            <p>Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.</p>
+            <p>Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!</p>
+            <span class="focus-tag">* Kéo tới đâu, làm tới đó! *</span>
+        </div>
+
+        <!-- Khối render bộ câu hỏi -->
+        <div id="quiz-dynamic-injector"></div>
+
+        <div class="action-container">
+            <button class="submit-all-btn" onclick="evaluateQuizTotal()">NỘP BÀI XEM ĐIỂM 🎉</button>
+        </div>
+    </div>
+
+    <!-- Hộp thoại Popup kết quả điểm số -->
+    <div class="modal-mask" id="score-modal-mask">
+        <div class="modal-box">
+            <h2 style="font-weight: 900;">KẾT QUẢ BÀI THI</h2>
+            <div class="modal-score" id="score-text-slot">0 / 50</div>
+            <div class="modal-advice" id="advice-text-slot">Lời khuyên từ cô...</div>
+            <button class="modal-restart-btn" onclick="restartQuizEngine()">Làm Lại Bài Thi Đề Trộn 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // Khởi tạo Audio Context độc lập không phụ thuộc file ngoài để sinh âm thanh
+        const audioContextInstance = new (window.AudioContext || window.webkitAudioContext)();
+
+        function triggerSound(mode) {
+            if (audioContextInstance.state === 'suspended') {
+                audioContextInstance.resume();
+            }
+            const timePoint = audioContextInstance.currentTime;
+            if (mode === 'correct') {
+                let osc = audioContextInstance.createOscillator();
+                let nodeGain = audioContextInstance.createGain();
+                osc.type = 'triangle';
+                osc.connect(nodeGain);
+                nodeGain.connect(audioContextInstance.destination);
+                osc.frequency.setValueAtTime(523.25, timePoint); 
+                osc.frequency.setValueAtTime(659.25, timePoint + 0.08); 
+                osc.frequency.setValueAtTime(783.99, timePoint + 0.16); 
+                nodeGain.gain.setValueAtTime(0.2, timePoint);
+                nodeGain.gain.exponentialRampToValueAtTime(0.01, timePoint + 0.4);
+                osc.start(timePoint);
+                osc.stop(timePoint + 0.4);
+            } else {
+                const toneFreqs = [320, 260, 200];
+                toneFreqs.forEach((freq, idx) => {
+                    let osc = audioContextInstance.createOscillator();
+                    let nodeGain = audioContextInstance.createGain();
+                    osc.type = 'sawtooth';
+                    osc.connect(nodeGain);
+                    nodeGain.connect(audioContextInstance.destination);
+                    osc.frequency.setValueAtTime(freq, timePoint + (idx * 0.12));
+                    nodeGain.gain.setValueAtTime(0.12, timePoint + (idx * 0.12));
+                    nodeGain.gain.exponentialRampToValueAtTime(0.01, timePoint + (idx * 0.12) + 0.12);
+                    osc.start(timePoint + (idx * 0.12));
+                    osc.stop(timePoint + (idx * 0.12) + 0.12);
+                });
+            }
+        }
+
+        // Toàn bộ cơ sở dữ liệu 50 câu (Từ câu 51 đến 100) đầy đủ 100% không cắt xén chữ
+        const dataset = [
+            {
+                id: 51,
+                question: "That motorbike belongs to Mr. Trung.<br>→ That is ..........................................................................................................",
+                choices: [
+                    { key: "A", text: "Mr. Trung's motorbike." },
+                    { key: "B", text: "Mr. Trung motorbike." },
+                    { key: "C", text: "the motorbike of Mr. Trung's." },
+                    { key: "D", text: "Mr. Trung of motorbike." }
+                ],
+                correctKey: "A",
+                translation: "Chiếc xe máy đó thuộc về ông Trung.",
+                analysis: [
+                    "A. Mr. Trung's motorbike: Xe máy của ông Trung (Sở hữu cách chuẩn ngữ pháp).",
+                    "B. Mr. Trung motorbike: Sai cấu trúc vì thiếu dấu sở hữu cách 's.",
+                    "C. the motorbike of Mr. Trung's: Sai vì lặp lại thừa thãi dấu sở hữu cách.",
+                    "D. Mr. Trung of motorbike: Sai ngữ nghĩa hoàn toàn."
+                ],
+                whyCorrect: "Cấu trúc sở hữu thuộc về ai: 'S + belong to + Somebody' tương đương cấu trúc Sở hữu cách dùng danh từ: 'Somebody's + Noun'.",
+                whyWrong: "Các đáp án B, C, D đều vi phạm quy định viết hoặc cấu trúc ngữ pháp biểu đạt tính sở hữu danh từ."
+            },
+            {
+                id: 52,
+                question: "Does your class have twenty - five students?<br>→ Are ..............................................................................................................",
+                choices: [
+                    { key: "A", text: "there twenty-five students in your class?" },
+                    { key: "B", text: "twenty-five students in your class?" },
+                    { key: "C", text: "your class have twenty-five students?" },
+                    { key: "D", text: "there twenty-five students on your class?" }
+                ],
+                correctKey: "A",
+                translation: "Lớp học của bạn có 25 học sinh phải không?",
+                analysis: [
+                    "A. there twenty-five students in your class?: Có 25 học sinh trong lớp bạn đúng không? (Chuẩn cấu trúc).",
+                    "B. twenty-five students in your class?: Thiếu trạng từ chủ ngữ giả 'there'.",
+                    "C. your class have twenty-five students?: Sai hoàn toàn vì đảo ngữ sai quy tắc.",
+                    "D. there twenty-five students on your class?: Dùng sai giới từ 'on' (phải dùng 'in your class')."
+                ],
+                whyCorrect: "Cấu trúc chuyển đổi sự tồn tại có vật gì: 'S + have + Something' biến đổi tương đương thành cấu trúc nghi vấn 'Are there + danh từ số nhiều + in...?'.",
+                whyWrong: "B thiếu 'there'; C lập cấu trúc vô nghĩa; D dùng sai giới từ tiếng Anh chỉ không gian lớp học."
+            },
+            {
+                id: 53,
+                question: "He goes to work at seven fifteen.<br>→ He goes to work at a ...................................................................................",
+                choices: [
+                    { key: "A", text: "quarter past seven." },
+                    { key: "B", text: "quarter to seven." },
+                    { key: "C", text: "fifteen past seven." },
+                    { key: "D", text: "seven fifteen clock." }
+                ],
+                correctKey: "A",
+                translation: "Anh ấy đi làm lúc bảy giờ mười lăm.",
+                analysis: [
+                    "A. quarter past seven: Bảy giờ mười lăm phút (Chuẩn cấu trúc giờ hơn).",
+                    "B. quarter to seven: Bảy giờ kém mười lăm phút (Tức là 6:45, sai nghĩa).",
+                    "C. fifteen past seven: Người Anh không dùng cụm 'a fifteen past'.",
+                    "D. seven fifteen clock: Sai cách diễn đạt thời gian thông thường."
+                ],
+                whyCorrect: "Cách nói giờ hơn sử dụng cụm từ thay thế: 15 phút được tính bằng một phần tư tiếng đọc là 'a quarter past', đi liền sau là số giờ.",
+                whyWrong: "B sai mốc thời gian thực tế; C và D dùng sai quy ước hệ từ vựng chỉ thời gian chuẩn."
+            },
+            {
+                id: 54,
+                question: "My brother is driving to work now.<br>→ My brother goes ...........................................................................................",
+                choices: [
+                    { key: "A", text: "to work by car now." },
+                    { key: "B", text: "to work with car now." },
+                    { key: "C", text: "on work by car now." },
+                    { key: "D", text: "to work driving now." }
+                ],
+                correctKey: "A",
+                translation: "Anh trai tôi đang tự lái xe ô tô đi làm bây giờ.",
+                analysis: [
+                    "A. to work by car now: Đi làm bằng ô tô hiện tại (Đúng ngữ pháp).",
+                    "B. to work with car now: Dùng sai giới từ 'with' để chỉ phương tiện vận tải.",
+                    "C. on work by car now: Dùng sai giới từ chỉ mục đích chuyển động 'on work'.",
+                    "D. to work driving now: Sai cấu trúc ngữ pháp kết hợp từ."
+                ],
+                whyCorrect: "Hành động 'drive to work' (lái xe đi làm) đồng nghĩa với việc di chuyển bằng phương tiện ô tô cá nhân: 'go to work by car'.",
+                whyWrong: "B, C dùng sai giới từ; D sắp xếp cấu từ lộn xộn không tạo nghĩa chuẩn."
+            },
+            {
+                id: 55,
+                question: "Huyen walks to school everyday.<br>→ Huyen goes..................................................................................................",
+                choices: [
+                    { key: "A", text: "to school on foot everyday." },
+                    { key: "B", text: "to school by foot everyday." },
+                    { key: "C", text: "to school walking everyday." },
+                    { key: "D", text: "school on foot everyday." }
+                ],
+                correctKey: "A",
+                translation: "Huyền đi bộ đến trường mỗi ngày.",
+                analysis: [
+                    "A. to school on foot everyday: Đi học bằng chân (tức là đi bộ) mỗi ngày.",
+                    "B. to school by foot everyday: Sai giới từ vì đi bộ luôn là cụm từ cố định 'on foot'.",
+                    "C. to school walking everyday: Sai cấu trúc kết hợp.",
+                    "D. school on foot everyday: Thiếu giới từ chỉ hướng chuyển động 'to'."
+                ],
+                whyCorrect: "Động từ 'walk to...' (đi bộ đến đâu) có trạng từ tương đương biểu thị phương thức di chuyển là cụm cố định 'go to... on foot'.",
+                whyWrong: "B sai giới từ phương tiện; C sai cấu trúc từ nối; D thiếu giới từ hướng đi bắt buộc."
+            },
+            {
+                id: 56,
+                question: "What is the price of a cake and an orange?<br>→ How..............................................................................................................",
+                choices: [
+                    { key: "A", text: "much do a cake and an orange cost?" },
+                    { key: "B", text: "much is a cake and an orange cost?" },
+                    { key: "C", text: "many do a cake and an orange cost?" },
+                    { key: "D", text: "price do a cake and an orange have?" }
+                ],
+                correctKey: "A",
+                translation: "Giá tiền của một chiếc bánh và một quả cam là bao nhiêu?",
+                analysis: [
+                    "A. much do a cake and an orange cost?: Hỏi giá tiền chuẩn dùng động từ 'cost'.",
+                    "B. much is a cake and an orange cost?: Sai cấu trúc vì dùng thừa động từ to-be 'is' chung với động từ thường.",
+                    "C. many do a cake and an orange cost?: Sai từ hỏi vì 'How many' chỉ dùng cho số lượng đếm được, không dùng hỏi giá tiền.",
+                    "D. price do a cake and an orange have?: Sai kết hợp mẫu câu hỏi giá tiền."
+                ],
+                whyCorrect: "Mẫu câu hỏi giá tiền danh từ số nhiều (bánh + cam): 'What is the price of + N?' chuyển đổi đồng nghĩa thành 'How much do + N (số nhiều) + cost?'.",
+                whyWrong: "B vi phạm lỗi ngữ pháp động từ đúp; C sai từ để hỏi bản chất; D dịch thô sơ sai quy chuẩn."
+            },
+            {
+                id: 57,
+                question: "What is the price of a bottle of cooking oil?<br>→ How much ....................................................................................................",
+                choices: [
+                    { key: "A", text: "does a bottle of cooking oil cost?" },
+                    { key: "B", text: "is a bottle of cooking oil cost?" },
+                    { key: "C", text: "do a bottle of cooking oil cost?" },
+                    { key: "D", text: "cost a bottle of cooking oil?" }
+                ],
+                correctKey: "A",
+                translation: "Giá của một chai dầu ăn là bao nhiêu?",
+                analysis: [
+                    "A. does a bottle of cooking oil cost?: Đúng vì 'a bottle' là danh từ số ít nên mượn trợ động từ 'does'.",
+                    "B. is a bottle of cooking oil cost?: Lỗi ngữ pháp tương tự câu 56 (dùng to-be với động từ thường).",
+                    "C. do a bottle of cooking oil cost?: Sai trợ động từ vì 'a bottle' là chủ ngữ số ít.",
+                    "D. cost a bottle of cooking oil?: Thiếu trợ động từ lập câu hỏi."
+                ],
+                whyCorrect: "Đối với chủ ngữ số ít 'a bottle of cooking oil', câu hỏi giá tiền đi với động từ thường bắt buộc mượn trợ động từ 'does' đặt trước chủ ngữ.",
+                whyWrong: "B sai dạng động từ; C sai hòa hợp số lượng chủ vị; D lập câu thiếu thành phần."
+            },
+            {
+                id: 58,
+                question: "My father is driving his car to Ha Noi.<br>→ My father is traveling ....................................................................................",
+                choices: [
+                    { key: "A", text: "to Ha Noi by car." },
+                    { key: "B", text: "to Ha Noi with his car." },
+                    { key: "C", text: "in Ha Noi by car." },
+                    { key: "D", text: "Ha Noi by his car." }
+                ],
+                correctKey: "A",
+                translation: "Bố tôi đang lái chiếc xe ô tô của ông ấy đi Hà Nội.",
+                analysis: [
+                    "A. to Ha Noi by car: Đi du lịch/di chuyển tới Hà Nội bằng ô tô (Đúng cấu trúc).",
+                    "B. to Ha Noi with his car: Dùng sai giới từ chỉ phương tiện cách thức 'with'.",
+                    "C. in Ha Noi by car: Dùng sai giới từ điểm đến 'in' (phải dùng giới từ chỉ hướng 'to').",
+                    "D. Ha Noi by his car: Thiếu giới từ hướng đi 'to'."
+                ],
+                whyCorrect: "Cấu trúc diễn đạt hành trình: 'drive to [địa điểm]' tương đồng ngữ nghĩa bản chất với 'travel to [địa điểm] + by car' (bằng phương tiện xe ô tô).",
+                whyWrong: "Các phương án B, C, D đều bị sai sót nghiêm trọng ở phần sử dụng giới từ tiếng Anh đi kèm."
+            },
+            {
+                id: 59,
+                question: "Nam's father's car is white.<br>→ Nam's father has ..........................................................................................",
+                choices: [
+                    { key: "A", text: "a white car." },
+                    { key: "B", text: "car white." },
+                    { key: "C", text: "a car white." },
+                    { key: "D", text: "white car." }
+                ],
+                correctKey: "A",
+                translation: "Chiếc xe ô tô của bố bạn Nam thì có màu trắng.",
+                analysis: [
+                    "A. a white car: Có một chiếc xe ô tô màu trắng (Đúng vị trí tính từ).",
+                    "B. car white: Sai vì tính từ 'white' đứng sau danh từ.",
+                    "C. a car white: Sai quy tắc trật tự từ tính từ bổ nghĩa cho danh từ.",
+                    "D. white car: Thiếu mạo từ 'a' cho danh từ đếm được số ít."
+                ],
+                whyCorrect: "Quy tắc ngữ pháp tiếng Anh quy định tính từ chỉ màu sắc 'white' phải luôn đứng trước danh từ 'car' để bổ nghĩa, đi kèm mạo từ số ít 'a'.",
+                whyWrong: "B, C đặt ngược vị trí loại từ; D viết thiếu thành phần định lượng bắt buộc."
+            },
+            {
+                id: 60,
+                question: "How much beef do you want?<br>→ How much beef would..................................................................................",
+                choices: [
+                    { key: "A", text: "you like?" },
+                    { key: "B", text: "you want?" },
+                    { key: "C", text: "you liked?" },
+                    { key: "D", text: "you like to?" }
+                ],
+                correctKey: "A",
+                translation: "Bạn mong muốn bao nhiêu thịt bò?",
+                analysis: [
+                    "A. you like?: Bạn mong muốn/muốn dùng (Cấu trúc lịch sự).",
+                    "B. you want?: Thừa chữ 'want' vì 'would want' không dùng trong cấu trúc mời/hỏi này.",
+                    "C. you liked?: Sai thì động từ chia đuôi -ed.",
+                    "D. you like to?: Thừa giới từ 'to' vì sau đó không có động từ hành động khác."
+                ],
+                whyCorrect: "Động từ 'want' (muốn) được chuyển đổi sang cấu trúc lịch sự và trang nhã hơn là cụm động từ khuyết thiếu 'would like'.",
+                whyWrong: "B dùng sai động từ phối hợp; C sai chia thì; D thừa từ liên kết cuối câu."
+            },
+            {
+                id: 61,
+                question: "There are three floors in my new house.<br>→ My new house..............................................................................................",
+                choices: [
+                    { key: "A", text: "has three floors." },
+                    { key: "B", text: "have three floors." },
+                    { key: "C", text: "there are three floors." },
+                    { key: "D", text: "is three floors." }
+                ],
+                correctKey: "A",
+                translation: "Có ba tầng trong ngôi nhà mới của tôi.",
+                analysis: [
+                    "A. has three floors: Có ba tầng (Đúng chia động từ ngôi số ít).",
+                    "B. have three floors: Sai vì 'My new house' là số ít, không đi với 'have'.",
+                    "C. there are three floors: Lặp lại lỗi cấu trúc đề bài không tạo câu mới.",
+                    "D. is three floors: Sai nghĩa (Ngôi nhà 'là' ba tầng)."
+                ],
+                whyCorrect: "Chuyển dịch cấu trúc tồn tại ngược lại: 'There is/are + danh từ + in + chủ thể' viết lại thành 'Chủ thể + has/have + danh từ'. Ngôi nhà số ít chọn 'has'.",
+                whyWrong: "B chia sai động từ số nhiều; C sao chép lỗi; D dùng sai từ liên kết bản chất."
+            },
+            {
+                id: 62,
+                question: "I cycle to school every day.<br>→ I go...............................................................................................................",
+                choices: [
+                    { key: "A", text: "to school by bicycle every day." },
+                    { key: "B", text: "to school on bicycle every day." },
+                    { key: "C", text: "school by bike every day." },
+                    { key: "D", text: "to school by cycle every day." }
+                ],
+                correctKey: "A",
+                translation: "Tôi đạp xe đạp đến trường mỗi ngày.",
+                analysis: [
+                    "A. to school by bicycle every day: Đến trường bằng xe đạp (Chuẩn cấu trúc phương tiện).",
+                    "B. to school on bicycle every day: Dùng sai giới từ 'on' (phải dùng 'by' đứng trước phương tiện).",
+                    "C. school by bike every day: Thiếu giới từ đích đến 'to'.",
+                    "D. to school by cycle every day: Từ 'cycle' là động từ, không dùng làm danh từ chỉ xe đạp trong cụm này."
+                ],
+                whyCorrect: "Hành động tự mình đạp xe 'cycle to...' đồng nghĩa với việc di chuyển tới địa điểm bằng công cụ xe đạp: 'go to... by bicycle' (hoặc by bike).",
+                whyWrong: "B chọn sai giới từ; C thiếu thành phần kết nối; D dùng sai từ loại danh - động từ."
+            },
+            {
+                id: 63,
+                question: "What's your brother's job? ~ A doctor.<br>→ What............................................................................................................",
+                choices: [
+                    { key: "A", text: "does your brother do? ~ He is a doctor." },
+                    { key: "B", text: "is your brother's do? ~ A doctor." },
+                    { key: "C", text: "does your brother's job? ~ He is a doctor." },
+                    { key: "D", text: "is your brother job? ~ He is a doctor." }
+                ],
+                correctKey: "A",
+                translation: "Công việc của anh trai bạn là gì? ~ Một bác sĩ.",
+                analysis: [
+                    "A. does your brother do? ~ He is a doctor.: Đúng cấu trúc hỏi nghề hiện tại.",
+                    "B. is your brother's do?: Sai kết hợp trợ động từ.",
+                    "C. does your brother's job?: Sai cấu trúc lặp nghĩa.",
+                    "D. is your brother job?: Sai sở hữu cách."
+                ],
+                whyCorrect: "Cấu trúc hỏi và trả lời nghề nghiệp giao tiếp quen thuộc: 'What is one's job?' chuyển đổi sang câu dùng hành động: 'What do/does + S + do?' và 'S + be + nghề'.",
+                whyWrong: "B, C, D đều lỗi nghiêm trọng ở khâu lắp ghép từ và chia trợ động từ nghi vấn."
+            },
+            {
+                id: 64,
+                question: "I intend to visit Mui Ne this summer.<br>→ I'm ................................................................................................................",
+                choices: [
+                    { key: "A", text: "going to visit Mui Ne this summer." },
+                    { key: "B", text: "will visit Mui Ne this summer." },
+                    { key: "C", text: "intend visiting Mui Ne this summer." },
+                    { key: "D", text: "go to visit Mui Ne this summer." }
+                ],
+                correctKey: "A",
+                translation: "Tôi có dự định sẽ đi tham quan Mũi Né vào mùa hè này.",
+                analysis: [
+                    "A. going to visit Mui Ne this summer: Sắp sửa đi thăm Mũi Né (Cấu trúc tương lai gần chỉ dự định).",
+                    "B. will visit...: Thiếu động từ to-be 'am' của đề bài cho sẵn 'I'm'.",
+                    "C. intend visiting...: Đề bài đã cho sẵn chữ 'I'm' nên không thể điền động từ nguyên mẫu 'intend'.",
+                    "D. go to visit...: Sai cấu trúc thì tương lai hoạch định."
+                ],
+                whyCorrect: "Dự định thực hiện hành vi trong tương lai: 'intend to + V' được biểu đạt tương đương bằng thì tương lai gần 'be going to + V'.",
+                whyWrong: "B, C, D đều không tương hợp với từ mồi gốc 'I'm' mà đề bài quy định sẵn tại chỗ trống."
+            },
+            {
+                id: 65,
+                question: "We can't go out now. It is very cold.<br>→ It's too...........................................................................................................",
+                choices: [
+                    { key: "A", text: "cold for us to go out now." },
+                    { key: "B", text: "cold for us going out now." },
+                    { key: "C", text: "cold to us to go out now." },
+                    { key: "D", text: "cold that we can't go out now." }
+                ],
+                correctKey: "A",
+                translation: "Chúng tôi không thể đi ra ngoài chơi lúc này. Trời rất lạnh.",
+                analysis: [
+                    "A. cold for us to go out now: Quá lạnh cho chúng tôi để đi ra ngoài (Chuẩn cấu trúc).",
+                    "B. cold for us going out now: Sai vì sau cấu trúc 'too... to' phải dùng động từ nguyên thể, không dùng V-ing.",
+                    "C. cold to us to go out now: Sai giới từ đối tượng 'to us' (phải dùng 'for us').",
+                    "D. cold that we can't go out now: Sai mẫu câu (Cấu trúc 'that' đi với 'so', không đi với 'too')."
+                ],
+                whyCorrect: "Cấu trúc quá tính chất làm cho ai không thể làm gì: 'It + be + too + Adj + (for somebody) + to + V-inf'.",
+                whyWrong: "B dùng sai dạng đuôi động từ; C sai từ nối; D nhầm lẫn sang mẫu câu 'so... that'."
+            },
+            {
+                id: 66,
+                question: "Mr Pike's nationality is Australian.<br>→ Mr Pike comes .............................................................................................",
+                choices: [
+                    { key: "A", text: "from Australia." },
+                    { key: "B", text: "from Australian." },
+                    { key: "C", text: "to Australia." },
+                    { key: "D", text: "from Austria." }
+                ],
+                correctKey: "A",
+                translation: "Quốc tịch của ông Pike là người Úc.",
+                analysis: [
+                    "A. from Australia: Đến từ nước Úc (Chỉ đúng tên quốc gia).",
+                    "B. from Australian: Sai vì 'Australian' là tính từ chỉ quốc tịch/con người, không dùng sau giới từ 'from'.",
+                    "C. to Australia: Sai giới từ biểu thị nguồn gốc xuất thân.",
+                    "D. from Austria: Sai nghĩa từ vựng (Austria là nước Áo)."
+                ],
+                whyCorrect: "Chuyển từ tính từ quốc tịch sang quốc gia xuất thân: Thầy Pike có quốc tịch Úc tức là thầy đến từ nước Úc: 'come from + tên đất nước (Australia)'.",
+                whyWrong: "B nhầm danh từ với tính từ; C sai nghĩa giới từ hướng đi; D bẫy từ vựng viết gần giống nhau."
+            },
+            {
+                id: 67,
+                question: "Warm weather is good for my health.<br>→ I like..............................................................................................................",
+                choices: [
+                    { key: "A", text: "warm weather because it is good for my health." },
+                    { key: "B", text: "warm weather but it is good for my health." },
+                    { key: "C", text: "warm weather so it is good for my health." },
+                    { key: "D", text: "warm weather is good for my health." }
+                ],
+                correctKey: "A",
+                translation: "Thời tiết ấm áp thì rất tốt cho sức khỏe của tôi.",
+                analysis: [
+                    "A. warm weather because it is good for my health: Tôi thích thời tiết ấm vì nó tốt cho sức khỏe (Logic nguyên nhân).",
+                    "B. warm weather but...: Dùng sai từ nối phản nghịch 'but'.",
+                    "C. warm weather so...: Dùng sai từ nối kết quả 'so'.",
+                    "D. warm weather is...: Câu bị lỗi ngữ pháp chồng chéo hai động từ vị ngữ."
+                ],
+                whyCorrect: "Thiết lập liên kết nguyên nhân logic: Việc thời tiết tốt cho sức khỏe chính là lý do 'because' khiến nhân vật 'I' yêu thích kiểu thời tiết đó.",
+                whyWrong: "B, C sai liên từ hệ quả hệ thống; D viết sai quy tắc kết hợp cú pháp câu đơn."
+            },
+            {
+                id: 68,
+                question: "We intend to play volleyball this weekend.<br>→ We are .........................................................................................................",
+                choices: [
+                    { key: "A", text: "going to play volleyball this weekend." },
+                    { key: "B", text: "playing volleyball this weekend." },
+                    { key: "C", text: "will play volleyball this weekend." },
+                    { key: "D", text: "intend to play volleyball this weekend." }
+                ],
+                correctKey: "A",
+                translation: "Chúng tôi dự định chơi bóng chuyền vào cuối tuần này.",
+                analysis: [
+                    "A. going to play volleyball this weekend: Chuẩn cấu trúc tương lai kế hoạch.",
+                    "B. playing...: Thì hiện tại tiếp diễn mang nghĩa tương lai (nhưng không sát mẫu mồi cấu trúc bằng A).",
+                    "C. will play...: Không đi liền sau chữ 'are' được.",
+                    "D. intend to...: Không đi sau trợ động từ to-be 'are' ở dạng nguyên mẫu."
+                ],
+                whyCorrect: "Tương tự quy tắc câu số 64, cụm động từ chỉ kế hoạch từ trước 'intend to + V' viết lại bằng cấu trúc 'be going to + V'.",
+                whyWrong: "C và D hoàn toàn lỗi cú pháp cơ bản khi ghép nối tiếp sau từ khóa gợi ý 'We are'."
+            },
+            {
+                id: 69,
+                question: "How wide is Ba Dinh square?<br>→ What............................................................................................................. ?",
+                choices: [
+                    { key: "A", text: "is the width of Ba Dinh square?" },
+                    { key: "B", text: "is Ba Dinh square wide?" },
+                    { key: "C", text: "the width is of Ba Dinh square?" },
+                    { key: "D", text: "is the wide of Ba Dinh square?" }
+                ],
+                correctKey: "A",
+                translation: "Quảng trường Ba Đình rộng bao nhiêu?",
+                analysis: [
+                    "A. is the width of Ba Dinh square?: Chiều rộng của quảng trường Ba Đình là gì? (Đúng cấu trúc hỏi danh từ).",
+                    "B. is Ba Dinh square wide?: Câu hỏi dạng Yes/No, không khớp nghĩa gốc hỏi thông số.",
+                    "C. the width is...: Sai trật tự từ đảo ngữ trong câu nghi vấn.",
+                    "D. is the wide...: Sai vì sử dụng tính từ 'wide' sau mạo từ 'the' (phải dùng danh từ 'width')."
+                ],
+                whyCorrect: "Cấu trúc chuyển đổi câu hỏi thông số kích thước danh từ: 'How + Adj + be + S?' bằng mẫu 'What + be + the + Noun (của tính từ đó) + of + S?'. Tính từ wide biến thành danh từ width.",
+                whyWrong: "B sai bản chất loại câu hỏi; C lỗi đảo ngữ; D dùng sai loại từ ngữ pháp."
+            },
+            {
+                id: 70,
+                question: "What is the age of Peter?<br>→ How.............................................................................................................. ?",
+                choices: [
+                    { key: "A", text: "old is Peter?" },
+                    { key: "B", text: "age is Peter?" },
+                    { key: "C", text: "old Peter is?" },
+                    { key: "D", text: "many years old Peter is?" }
+                ],
+                correctKey: "A",
+                translation: "Tuổi của Peter là bao nhiêu?",
+                choices: [
+                    { key: "A", text: "old is Peter?" },
+                    { key: "B", text: "age is Peter?" },
+                    { key: "C", text: "old Peter is?" },
+                    { key: "D", text: "many years old Peter is?" }
+                ],
+                correctKey: "A",
+                analysis: [
+                    "A. old is Peter?: Peter bao nhiêu tuổi? (Mẫu câu chuẩn phổ thông).",
+                    "B. age is Peter?: Sai từ hỏi vì 'How' không đi trực tiếp với danh từ 'age'.",
+                    "C. old Peter is?: Lỗi chưa đảo ngữ trợ động từ 'is' lên trước chủ ngữ Peter.",
+                    "D. many years old Peter is?: Sai cấu trúc cấu tạo câu nghi vấn."
+                ],
+                whyCorrect: "Chuyển đổi mẫu hỏi tuổi: Từ danh từ 'What is the age of + S?' sang dạng dùng tính từ quen thuộc 'How old + be + S?'.",
+                whyWrong: "B dùng sai từ kết hợp; C và D vi phạm lỗi trật tự từ nghiêm trọng của câu hỏi tiếng Anh."
+            },
+            {
+                id: 71,
+                question: "Miss White's face is oval. It is small.<br>→ Miss White....................................................................................................",
+                choices: [
+                    { key: "A", text: "has a small oval face." },
+                    { key: "B", text: "has a face small oval." },
+                    { key: "C", text: "is a small oval face." },
+                    { key: "D", text: "has small oval face." }
+                ],
+                correctKey: "A",
+                translation: "Khuôn mặt của cô White hình trái xoan. Nó nhỏ nhắn.",
+                analysis: [
+                    "A. has a small oval face: Có một khuôn mặt hình trái xoan nhỏ nhắn (Chuẩn trật tự từ tính từ).",
+                    "B. has a face small oval: Tính từ đặt sai vị trí (đứng sau danh từ).",
+                    "C. is a small oval face: Sai nghĩa hoàn toàn (Cô White 'là' một khuôn mặt).",
+                    "D. has small oval face: Thiếu mạo từ 'a' trước cụm danh từ đếm được số ít."
+                ],
+                whyCorrect: "Gộp hai tính chất miêu tả dùng động từ sở hữu 'have/has + mạo từ + Tính từ kích cỡ (small) + Tính từ hình dáng (oval) + Danh từ (face)'.",
+                whyWrong: "B đặt sai trật tự từ loại; C sai đồng hóa nghĩa bản thể; D thiếu từ chỉ định lượng số ít."
+            },
+            {
+                id: 72,
+                question: "His parents enjoy reading newspaper.<br>→ His parents are.............................................................................................",
+                choices: [
+                    { key: "A", text: "interested in reading newspapers." },
+                    { key: "B", text: "interested on reading newspapers." },
+                    { key: "C", text: "fond in reading newspapers." },
+                    { key: "D", text: "keen at reading newspapers." }
+                ],
+                correctKey: "A",
+                translation: "Bố mẹ anh ấy thích đọc báo chí.",
+                analysis: [
+                    "A. interested in reading newspapers: Có hứng thú với việc đọc báo (Chuẩn cấu trúc giới từ).",
+                    "B. interested on...: Sai giới từ vì 'interested' chỉ đi với 'in'.",
+                    "C. fond in...: Sai giới từ vì tính từ 'fond' đi với giới từ 'of'.",
+                    "D. keen at...: Sai giới từ vì tính từ 'keen' đi với giới từ 'on'."
+                ],
+                whyCorrect: "Chuyển mẫu từ chỉ sở thích: Động từ 'enjoy + V-ing' bằng tính từ tương đương biểu thị đam mê: 'be interested in + V-ing'.",
+                whyWrong: "B, C, D đều bị sai sót nghiêm trọng ở phần ghép cặp tính từ đi sai quy ước giới từ đi kèm."
+            },
+            {
+                id: 73,
+                question: "It’s necessary to do the homework.<br>→ You...............................................................................................................",
+                choices: [
+                    { key: "A", text: "must do the homework." },
+                    { key: "B", text: "must to do the homework." },
+                    { key: "C", text: "should to do the homework." },
+                    { key: "D", text: "don't have to do the homework." }
+                ],
+                correctKey: "A",
+                translation: "Nó rất cần thiết để hoàn thành bài tập về nhà.",
+                analysis: [
+                    "A. must do the homework: Bạn bắt buộc phải làm bài tập (Đúng ngữ pháp).",
+                    "B. must to do...: Sai vì sau động từ khuyết thiếu 'must' là động từ nguyên mẫu không 'to'.",
+                    "C. should to do...: Sai lỗi tương tự, động từ khuyết thiếu 'should' không đi kèm 'to'.",
+                    "D. don't have to...: Trái ngược hoàn toàn ý nghĩa đề bài (Dịch: không cần làm)."
+                ],
+                whyCorrect: "Cấu trúc chỉ tính cấp thiết khách quan 'It's necessary + to + V' được viết lại bằng động từ khuyết thiếu ép buộc nghĩa vụ chủ quan: 'S + must + V-inf'.",
+                whyWrong: "B và C vi phạm quy tắc động từ khuyết thiếu; D làm biến đổi sai lệch nghĩa gốc ban đầu."
+            },
+            {
+                id: 74,
+                question: "Lan is big, Lien is bigger and Hoa is the biggest.<br>→ Hoa ............................................................................................... the three girls.",
+                choices: [
+                    { key: "A", text: "is the biggest of" },
+                    { key: "B", text: "is more big than" },
+                    { key: "C", text: "is the most big of" },
+                    { key: "D", text: "is biggest than" }
+                ],
+                correctKey: "A",
+                translation: "Lan thì to, Liên thì to hơn và Hoa là người to nhất.",
+                analysis: [
+                    "A. is the biggest of: Là người to lớn nhất trong số ba cô gái (Chuẩn so sánh nhất).",
+                    "B. is more big than: Sai vì 'big' là tính từ ngắn không dùng dạng 'more'.",
+                    "C. is the most big of: Sai lỗi dùng từ chỉ cấp độ so sánh nhất của tính từ ngắn.",
+                    "D. is biggest than: Thiếu mạo từ 'the' đồng thời dùng sai từ so sánh hơn 'than'."
+                ],
+                whyCorrect: "Tổng hợp so sánh của một nhóm gồm ba đối tượng trở lên bắt buộc sử dụng thì so sánh nhất: 'S + be + the + Adj-est + of + danh từ tập hợp số nhiều'.",
+                whyWrong: "B, C dùng sai quy định tính từ ngắn/dài; D phối trộn sai cấu trúc so sánh hơn và so sánh nhất."
+            },
+            {
+                id: 75,
+                question: "How excellent the girl is!<br>→ What.............................................................................................................",
+                choices: [
+                    { key: "A", text: "an excellent girl!" },
+                    { key: "B", text: "a excellent girl!" },
+                    { key: "C", text: "excellent girl!" },
+                    { key: "D", text: "an excellent girl is!" }
+                ],
+                correctKey: "A",
+                translation: "Cô gái ấy mới xuất sắc làm sao!",
+                analysis: [
+                    "A. an excellent girl!: Thật là một cô gái xuất sắc! (Đúng mạo từ 'an' trước nguyên âm e).",
+                    "B. a excellent girl!: Sai mạo từ 'a' đứng trước từ bắt đầu bằng nguyên âm 'excellent'.",
+                    "C. excellent girl!: Thiếu mạo từ đếm được số ít bắt buộc.",
+                    "D. an excellent girl is!: Thừa từ động từ 'is' ở cuối cấu trúc cảm thán với What."
+                ],
+                whyCorrect: "Chuyển đổi mẫu câu cảm thán tiếng Anh: 'How + Adj + S + be!' viết lại tương đương dùng danh từ: 'What + a/an + Adj + Noun!'.",
+                whyWrong: "B sai mạo từ phối âm; C thiếu định lượng từ; D nhầm lẫn cấu trúc đuôi vị ngữ của How."
+            },
+            {
+                id: 76,
+                question: "It is one – fifty.<br>→ It is ...............................................................................................................",
+                choices: [
+                    { key: "A", text: "ten to two." },
+                    { key: "B", text: "fifty past one." },
+                    { key: "C", text: "ten past two." },
+                    { key: "D", text: "fifty to two." }
+                ],
+                correctKey: "A",
+                translation: "Bây giờ là một giờ năm mươi phút.",
+                analysis: [
+                    "A. ten to two: Hai giờ kém mười phút (Chính xác mốc thời gian thực).",
+                    "B. fifty past one: Cách nói này không tự nhiên trong văn phong bản xứ.",
+                    "C. ten past two: Hai giờ mười phút (Sai lệch thời gian).",
+                    "D. fifty to two: Hai giờ kém năm mươi phút (Tức là một giờ mười, sai nghĩa)."
+                ],
+                whyCorrect: "Thời điểm 1:50 đồng nghĩa bản chất với việc còn 10 phút nữa là đến 2 giờ. Cách nói giờ kém quy chuẩn: 'Số phút kém + to + Số giờ kế tiếp'.",
+                whyWrong: "B dùng sai quy ước nói giờ thông dụng; C và D tính toán sai lệch mốc giờ thực của câu đề bài."
+            },
+            {
+                id: 77,
+                question: "Finding an apartment in a big city is not easy.<br>→ It is ...............................................................................................................",
+                choices: [
+                    { key: "A", text: "not easy to find an apartment in a big city." },
+                    { key: "B", text: "not easy finding an apartment in a big city." },
+                    { key: "C", text: "easy to find an apartment in a big city." },
+                    { key: "D", text: "not easily to find an apartment in a big city." }
+                ],
+                correctKey: "A",
+                translation: "Tìm kiếm một căn hộ ở một thành phố lớn thì không hề dễ dàng.",
+                analysis: [
+                    "A. not easy to find an apartment in a big city: Đúng cấu trúc chủ ngữ giả 'It is'.",
+                    "B. not easy finding...: Sai vì sau cấu trúc tính từ này phải đi với động từ to-V, không đi với V-ing.",
+                    "C. easy to find...: Sai lệch ngữ nghĩa (làm mất chữ 'not' phủ định của người ta).",
+                    "D. not easily to find...: Sai từ loại vì dùng trạng từ 'easily' sau hệ động từ 'is' (phải dùng tính từ)."
+                ],
+                whyCorrect: "Mẫu câu đảo cấu trúc dùng chủ ngữ giả: 'V-ing + be + Adj' chuyển đổi tương đương thành 'It + be + Adj + to + V-inf'.",
+                whyWrong: "B sai dạng thức động từ theo sau; C làm đảo lộn nghĩa câu gốc; D dùng sai loại từ ngữ pháp cơ bản."
+            },
+            {
+                id: 78,
+                question: "We have a two-month summer vacation.<br>→ Our summer vacation ...................................................................................",
+                choices: [
+                    { key: "A", text: "lasts for two months." },
+                    { key: "B", text: "lasts two month." },
+                    { key: "C", text: "is two-month." },
+                    { key: "D", text: "have two months." }
+                ],
+                correctKey: "A",
+                translation: "Chúng tôi có một kỳ nghỉ hè kéo dài hai tháng.",
+                analysis: [
+                    "A. lasts for two months: Kéo dài trong vòng hai tháng (Đúng ngữ pháp chia số nhiều danh từ sau số đếm).",
+                    "B. lasts two month: Sai vì danh từ 'month' chưa thêm 's' số nhiều sau số đếm 'two'.",
+                    "C. is two-month: Thiếu danh từ hoặc cấu trúc bổ trợ phía sau từ gạch nối.",
+                    "D. have two months: Chủ ngữ số ít 'Our summer vacation' không đi với động từ số nhiều 'have'."
+                ],
+                whyCorrect: "Tính từ ghép 'a two-month summer vacation' (kỳ nghỉ hè 2 tháng) khi tách ra câu độc lập được diễn tả bằng động từ chỉ thời lượng kéo dài: 'S (số ít) + lasts for + khoảng thời gian'.",
+                whyWrong: "B quên chia số nhiều danh từ; C dùng sai hình thái từ; D lỗi phối hợp chia động từ số ít/nhiều."
+            },
+            {
+                id: 79,
+                question: "Will you please look after the house while we’re away?<br>→ Will you please take ..................................................................................... ?",
+                choices: [
+                    { key: "A", text: "care of the house while we’re away?" },
+                    { key: "B", text: "after the house while we’re away?" },
+                    { key: "C", text: "care off the house while we’re away?" },
+                    { key: "D", text: "up the house while we’re away?" }
+                ],
+                correctKey: "A",
+                translation: "Bạn vui lòng trông nom ngôi nhà trong lúc chúng tôi đi vắng nhé?",
+                analysis: [
+                    "A. care of the house while we’re away?: Trông nom/chăm sóc nhà cửa (Đúng cụm từ cố định).",
+                    "B. after the house...: Sai vì từ mồi cho sẵn chữ 'take', cụm 'take after' mang nghĩa là trông giống ai (nhầm nghĩa).",
+                    "C. care off the house...: Viết sai chính tả giới từ 'off' (phải dùng giới từ 'of').",
+                    "D. up the house...: Cụm 'take up' mang nghĩa bắt đầu một sở thích, không hợp ngữ cảnh."
+                ],
+                whyCorrect: "Chuyển đổi cụm động từ đồng nghĩa (Phrasal Verbs): Cụm động từ hành động 'look after' tương đồng hoàn toàn với cụm 'take care of' (chăm sóc, coi sóc).",
+                whyWrong: "B, C, D đều tạo ra các cụm từ sai chính tả hoặc biến đổi hoàn toàn sang lớp ý nghĩa lạc đề khác."
+            },
+            {
+                id: 80,
+                question: "It takes me about two hours each day to do my homework.<br>→ I spend .........................................................................................................",
+                choices: [
+                    { key: "A", text: "about two hours each day doing my homework." },
+                    { key: "B", text: "about two hours each day to do my homework." },
+                    { key: "C", text: "about two hours each day do my homework." },
+                    { key: "D", text: "each day about two hours to doing my homework." }
+                ],
+                correctKey: "A",
+                translation: "Nó tiêu tốn của tôi khoảng hai giờ mỗi ngày để hoàn thành bài tập về nhà.",
+                analysis: [
+                    "A. about two hours each day doing my homework: Dành thời gian làm bài tập (Chuẩn cấu trúc V-ing).",
+                    "B. about two hours... to do: Sai cấu trúc vì sau động từ 'spend' thời gian không đi với động từ dạng to-V.",
+                    "C. about two hours... do: Sai vì dùng động từ nguyên mẫu không chia.",
+                    "D. each day... to doing: Sắp xếp lộn xộn sai quy tắc kết cú."
+                ],
+                whyCorrect: "Cấu trúc chuyển đổi câu tiêu tốn thời gian cố định: 'It takes + sb + time + to + V-inf' chuyển đổi đồng nghĩa tương đương sang 'S + spend + time + V-ing'.",
+                whyWrong: "B, C, D đều vi phạm quy định bắt buộc phải chuyển đổi động từ hành động chính về đuôi '-ing' sau spend."
+            },
+            {
+                id: 81,
+                question: "It isn’t important for you to finish the work today.<br>→ You don’t......................................................................................................",
+                choices: [
+                    { key: "A", text: "have to finish the work today." },
+                    { key: "B", text: "need finishing the work today." },
+                    { key: "C", text: "must finish the work today." },
+                    { key: "D", text: "should to finish the work today." }
+                ],
+                correctKey: "A",
+                translation: "Việc bạn hoàn thành công việc hôm nay là không quan trọng/không bắt buộc.",
+                analysis: [
+                    "A. have to finish the work today: Không phải/không cần thiết bắt buộc phải xong hôm nay (Đúng nghĩa).",
+                    "B. need finishing...: Sai vì cấu trúc 'don't need' phải đi với động từ to-V, không đi với V-ing trực tiếp như vậy.",
+                    "C. must finish...: Câu khẳng định ép buộc, mâu thuẫn với từ nhận biết gợi ý phủ định 'don't' của đề bài.",
+                    "D. should to finish...: Động từ khuyết thiếu 'should' không đi kèm giới từ 'to'."
+                ],
+                whyCorrect: "Diễn tả sự không cần thiết, không có tính ép buộc: 'It isn't important/necessary + for sb + to V' chuyển sang câu 'S + don't/doesn't + have to + V-inf'.",
+                whyWrong: "B sai dạng thức chia loại từ; C và D lỗi logic cú pháp kết hợp nghiêm trọng."
+            },
+            {
+                id: 82,
+                question: "What is your daughter’s age, Mr. Lan?<br>→ How.............................................................................................................. ?",
+                choices: [
+                    { key: "A", text: "old is your daughter, Mr. Lan?" },
+                    { key: "B", text: "age is your daughter, Mr. Lan?" },
+                    { key: "C", text: "old your daughter is, Mr. Lan?" },
+                    { key: "D", text: "old does your daughter, Mr. Lan?" }
+                ],
+                correctKey: "A",
+                translation: "Tuổi của con gái ông là bao nhiêu vậy, ông Lân?",
+                analysis: [
+                    "A. old is your daughter, Mr. Lan?: Con gái ông bao nhiêu tuổi rồi? (Cấu trúc chuẩn xác).",
+                    "B. age is...: Lỗi dùng danh từ đi kèm từ hỏi tính chất 'How'.",
+                    "C. old your daughter is...: Lỗi chưa thực hiện đảo ngữ trợ động từ to-be lên trước danh từ trong câu hỏi.",
+                    "D. old does...: Sử dụng sai trợ động từ hành động 'does' thay vì hệ động từ trạng thái 'is'."
+                ],
+                whyCorrect: "Tương đồng quy tắc câu hỏi số 70, chuyển từ cụm danh từ 'What is the age of...?' sang dạng cấu trúc tính từ nghi vấn phổ thông 'How old is + S?'",
+                whyWrong: "B dùng sai loại từ kết hợp; C quên đảo ngữ câu hỏi; D dùng sai bản chất hệ động từ."
+            },
+            {
+                id: 83,
+                question: "Minh didn’t go to school yesterday because of his sickness<br>→ Because Minh..............................................................................................",
+                choices: [
+                    { key: "A", text: "was sick, he didn't go to school yesterday." },
+                    { key: "B", text: "was sickness, he didn't go to school yesterday." },
+                    { key: "C", text: "had sick, he didn't go to school yesterday." },
+                    { key: "D", text: "because of sick, he didn't go to school yesterday." }
+                ],
+                correctKey: "A",
+                translation: "Minh đã không đến trường ngày hôm qua bởi vì sự đau ốm của bạn ấy.",
+                analysis: [
+                    "A. was sick, he didn't go to school yesterday: Bởi vì Minh bị ốm (Đúng vì sau because dùng một mệnh đề có tính từ).",
+                    "B. was sickness...: Dùng sai từ loại vì 'sickness' là danh từ, không đứng làm vị ngữ trực tiếp sau hệ động từ to-be kiểu này.",
+                    "C. had sick...: Dùng sai động từ sở hữu 'had' đi với tính từ.",
+                    "D. because of sick...: Bị lặp từ khóa 'because' hai lần vô nghĩa."
+                ],
+                whyCorrect: "Chuyển dịch nguyên nhân: Cấu trúc giới từ 'because of + Cụm danh từ (his sickness)' chuyển đổi sang liên từ 'Because + Mệnh đề (Minh + was + tính từ sick)'.",
+                whyWrong: "B chọn nhầm loại từ danh-tính; C phối sai động từ trạng thái; D lỗi cú pháp lặp từ ngữ."
+            },
+            {
+                id: 84,
+                question: "You shouldn’t eat too much meat<br>→ You ought.....................................................................................................",
+                choices: [
+                    { key: "A", text: "not to eat too much meat." },
+                    { key: "B", text: "to not eat too much meat." },
+                    { key: "C", text: "not eat too much meat." },
+                    { key: "D", text: "oughtn't to eating too much meat." }
+                ],
+                correctKey: "A",
+                translation: "Bạn không nên ăn quá nhiều thực phẩm thịt.",
+                analysis: [
+                    "A. not to eat too much meat: Bạn không nên ăn (Vị trí chuẩn của từ phủ định 'not' đứng trước giới từ to).",
+                    "B. to not eat...: Sai vị trí sắp đặt từ phủ định 'not'.",
+                    "C. not eat...: Thiếu giới từ 'to' bắt buộc của cấu trúc động từ 'ought'.",
+                    "D. oughtn't to eating...: Sai dạng thức động từ vì dùng đuôi '-ing'."
+                ],
+                whyCorrect: "Lời khuyên răn thể phủ định tương đương ngữ pháp: Cấu trúc 'shouldn't + V-inf' biến đổi thành cụm cố định 'ought not to + V-inf'.",
+                whyWrong: "B đặt từ chối sai chỗ; C thiếu từ nối bản chất; D chia sai hình thái động từ chính."
+            },
+            {
+                id: 85,
+                question: "Nam like staying at home than going to the zoo<br>→ Nam prefers .................................................................................................",
+                choices: [
+                    { key: "A", text: "staying at home to going to the zoo." },
+                    { key: "B", text: "staying at home than going to the zoo." },
+                    { key: "C", text: "to stay at home than go to the zoo." },
+                    { key: "D", text: "stay at home to go to the zoo." }
+                ],
+                correctKey: "A",
+                translation: "Nam thích ở nhà hơn là việc đi tham quan sở thú.",
+                analysis: [
+                    "A. staying at home to going to the zoo: Thích ở nhà hơn đi sở thú (Chuẩn cấu trúc prefer).",
+                    "B. staying at home than...: Sai giới từ liên kết so sánh vì prefer không đi chung với 'than'.",
+                    "C. to stay at home than go...: Lỗi phối từ so sánh tương đương tương tự phương án B.",
+                    "D. stay at home to go...: Sai hình thái chia động từ đuôi -ing."
+                ],
+                whyCorrect: "Cấu trúc diễn đạt sự yêu thích lựa chọn hơn kém: 'prefer + V-ing (đối tượng 1) + to + V-ing (đối tượng 2)'.",
+                whyWrong: "B và C nhầm lẫn giới từ so sánh sang từ 'than' của cấu trúc so sánh hơn; D viết sai loại từ hành động."
+            },
+            {
+                id: 86,
+                question: "Listening to music at home is more interesting than going to the concert<br>→ I prefer .........................................................................................................",
+                choices: [
+                    { key: "A", text: "listening to music at home to going to the concert." },
+                    { key: "B", text: "listening to music at home than going to the concert." },
+                    { key: "C", text: "to listen to music at home than go to the concert." },
+                    { key: "D", text: "listening to music at home rather than go to the concert." }
+                ],
+                correctKey: "A",
+                translation: "Nghe nhạc ở nhà thì thú vị hơn là việc đi đến buổi hòa nhạc biểu diễn.",
+                analysis: [
+                    "A. listening to music at home to going to the concert: Đúng cấu trúc mẫu prefer V-ing to V-ing.",
+                    "B. listening... than...: Lỗi tương tự câu số 85 (dùng sai từ nối than).",
+                    "C. to listen... than...: Phối sai hoàn toàn cặp từ chỉ mức độ sở thích cá nhân.",
+                    "D. listening... rather than go...: Lỗi không đồng bộ loại từ hành vi trước sau."
+                ],
+                whyCorrect: "Khi việc hành động A lý thú hơn hành động B ('A is more interesting than B'), đồng nghĩa bản chất là 'I prefer A to B' (áp dụng quy tắc V-ing).",
+                whyWrong: "Các phương án B, C, D đều vấp phải lỗi kết nối giới từ so sánh hoặc bất đồng bộ hình thái động từ."
+            },
+            {
+                id: 87,
+                question: "How about eating out tonight?<br>→ Why don’t we................................................................................................ ?",
+                choices: [
+                    { key: "A", text: "eat out tonight?" },
+                    { key: "B", text: "eating out tonight?" },
+                    { key: "C", text: "to eat out tonight?" },
+                    { key: "D", text: "let's eat out tonight?" }
+                ],
+                correctKey: "A",
+                translation: "Tối nay chúng ta ra ngoài ăn tiệm nhé?",
+                analysis: [
+                    "A. eat out tonight?: Tại sao chúng ta không ra ngoài ăn nhỉ? (Đúng vì sau Why don't we dùng động từ nguyên thể).",
+                    "B. eating out tonight?: Sai vì dùng động từ đuôi '-ing'.",
+                    "C. to eat out tonight?: Thừa giới từ 'to' không có căn cứ.",
+                    "D. let's eat out tonight?: Thừa từ rủ rê 'let's' vì đây là câu hỏi nghi vấn kết thúc bằng dấu hỏi."
+                ],
+                whyCorrect: "Các cấu trúc đưa ra câu đề nghị, rủ rê đồng nghĩa: 'How about + V-ing?' viết lại bằng cấu trúc mẫu câu 'Why don't we + V-inf?'",
+                whyWrong: "B chia sai dạng từ; C thừa từ liên kết; D phối lặp cấu trúc mệnh lệnh vào câu hỏi."
+            },
+            {
+                id: 88,
+                question: "Can she take care of herself when her mother is away?<br>→ Can she look ................................................................................................ ?",
+                choices: [
+                    { key: "A", text: "after herself when her mother is away?" },
+                    { key: "B", text: "for herself when her mother is away?" },
+                    { key: "C", text: "up herself when her mother is away?" },
+                    { key: "D", text: "care herself when her mother is away?" }
+                ],
+                correctKey: "A",
+                translation: "Cô ấy có thể tự chăm sóc bản thân khi mẹ cô ấy đi vắng không?",
+                analysis: [
+                    "A. after herself when her mother is away?: Tự chăm nom bản thân (Đúng cụm từ).",
+                    "B. for herself...: Cụm 'look for' mang nghĩa tìm kiếm vật gì bị mất, không phù hợp ngữ cảnh.",
+                    "C. up herself...: Cụm 'look up' mang nghĩa tra cứu từ điển, không hợp nghĩa câu.",
+                    "D. care herself...: Lỗi từ mồi cho sẵn chữ 'look', cụm từ 'look care' là vô nghĩa."
+                ],
+                whyCorrect: "Đảo ngược lại quy luật của câu 79, cụm từ chỉ bổn phận chăm nom 'take care of' viết lại tương đương dùng cụm động từ 'look after'.",
+                whyWrong: "Các đáp án B, C, D tạo ra các cụm phrasal verb có trường từ vựng lạc đề, không liên quan nội dung chăm sóc."
+            },
+            {
+                id: 89,
+                question: "Where can I find the station?<br>→ Could you tell me how.................................................................................. ?",
+                choices: [
+                    { key: "A", text: "to find the station?" },
+                    { key: "B", text: "finding the station?" },
+                    { key: "C", text: "find the station?" },
+                    { key: "D", text: "can I find the station?" }
+                ],
+                correctKey: "A",
+                translation: "Tôi có thể tìm thấy nhà ga ở đâu vậy?",
+                analysis: [
+                    "A. to find the station?: Chỉ cho tôi cách để tìm nhà ga (Đúng cấu trúc từ nghi vấn đi với to-V).",
+                    "B. finding the station?: Sai hình thức động từ đuôi -ing.",
+                    "C. find the station?: Thiếu từ nối 'to' tạo cấu trúc bổ ngữ chỉ mục đích.",
+                    "D. can I find the station?: Sai cấu trúc câu hỏi gián tiếp lồng ghép (không đảo ngữ tiếp tục sau cụm mồi)."
+                ],
+                whyCorrect: "Mẫu câu hỏi chỉ đường lịch sự trang trọng: 'Where can I + V?' chuyển đổi thành dạng cấu trúc gián tiếp bổ ngữ: 'Could you tell me how + to + V-inf?'.",
+                whyWrong: "B, C chia sai dạng động từ theo sau; D vấp lỗi ngữ pháp cấu trúc câu gián tiếp lồng."
+            },
+            {
+                id: 90,
+                question: "We took a train to HCM city<br>→ We got to......................................................................................................",
+                choices: [
+                    { key: "A", text: "HCM city by train." },
+                    { key: "B", text: "HCM city on train." },
+                    { key: "C", text: "HCM city with train." },
+                    { key: "D", text: "train to HCM city." }
+                ],
+                correctKey: "A",
+                translation: "Chúng tôi đã đón một chuyến tàu hỏa để đi tới thành phố Hồ Chí Minh.",
+                analysis: [
+                    "A. HCM city by train: Đến thành phố Hồ Chí Minh bằng tàu hỏa (Chuẩn cấu trúc giới từ phương tiện).",
+                    "B. HCM city on train: Sai giới từ chỉ cách thức di chuyển tổng quát.",
+                    "C. HCM city with train: Sai dùng giới từ 'with'.",
+                    "D. train to HCM city: Câu lộn xộn vị trí từ ngữ mất nghĩa vị ngữ chính."
+                ],
+                whyCorrect: "Hành động đón phương tiện đường sắt di chuyển 'take a train to [địa điểm]' tương đồng ngữ nghĩa viết lại bằng cụm 'get to + [địa điểm] + by train'.",
+                whyWrong: "B, C dùng giới từ sai quy ước; D sắp đặt sai trật tự cú pháp tiếng Anh căn bản."
+            },
+            {
+                id: 91,
+                question: "How long was your flight from Ha Noi to Jakarta?<br>→ How long did ................................................................................................ ?",
+                choices: [
+                    { key: "A", text: "it take you to fly from Ha Noi to Jakarta?" },
+                    { key: "B", text: "you fly from Ha Noi to Jakarta?" },
+                    { key: "C", text: "your flight take from Ha Noi to Jakarta?" },
+                    { key: "D", text: "it take your flight from Ha Noi to Jakarta?" }
+                ],
+                correctKey: "A",
+                translation: "Chuyến bay của bạn từ Hà Nội đến Jakarta đã kéo dài trong bao lâu?",
+                analysis: [
+                    "A. it take you to fly from Ha Noi to Jakarta?: Bạn mất bao lâu để bay (Đúng cấu trúc tiêu tốn thời gian).",
+                    "B. you fly from...: Hỏi về hành động thông thường ở quá khứ, không lột tả được nghĩa của danh từ 'flight' chỉ thời lượng.",
+                    "C. your flight take...: Sai chủ ngữ giả quy định.",
+                    "D. it take your flight...: Lỗi dùng sai bổ ngữ chỉ đối tượng hành vi con người."
+                ],
+                whyCorrect: "Chuyển từ câu hỏi danh từ chuyến bay ('How long was your flight...?') sang mẫu câu hỏi thời gian hành động quá khứ: 'How long did + it take + sb + to + V-inf?'. Danh từ flight đổi thành động từ fly.",
+                whyWrong: "B thiếu chiều sâu nghĩa gốc thời lượng; C và D vi phạm cấu trúc cố định của mẫu câu với chủ ngữ giả 'it take'."
+            },
+            {
+                id: 92,
+                question: "Remember to do your homework<br>→ Don’t.............................................................................................................",
+                choices: [
+                    { key: "A", text: "forget to do your homework." },
+                    { key: "B", text: "forget doing your homework." },
+                    { key: "C", text: "remember to do your homework." },
+                    { key: "D", text: "not do your homework." }
+                ],
+                correctKey: "A",
+                translation: "Hãy nhớ hoàn thành bài tập về nhà của con nhé.",
+                analysis: [
+                    "A. forget to do your homework: Đừng quên làm bài tập về nhà (Đúng cấu trúc nghĩa tương đương).",
+                    "B. forget doing...: Cụm 'forget + V-ing' nghĩa là quên một chuyện đã làm trong quá khứ (sai ngữ cảnh nhắc nhở tương lai).",
+                    "C. remember to do...: Sai nghĩa vì đi sau chữ 'Don't' tạo thành câu mang nghĩa 'Đừng nhớ làm bài tập'.",
+                    "D. not do...: Lỗi lặp từ phủ định đúp 'Don't not' vô nghĩa ngữ pháp."
+                ],
+                whyCorrect: "Lời nhắn nhủ thực hiện bổn phận: Cấu trúc khẳng định 'Remember to + V' viết lại bằng câu mệnh lệnh phủ định đồng nghĩa 'Don't forget + to + V' (Đừng quên làm việc gì).",
+                whyWrong: "B dùng sai dạng chia động từ đổi nghĩa; C làm phản nghĩa gốc; D lỗi cú pháp nghiêm trọng."
+            },
+            {
+                id: 93,
+                question: "She is flying to France.<br>→ She is ...........................................................................................................",
+                choices: [
+                    { key: "A", text: "going to France by plane." },
+                    { key: "B", text: "flying to France with plane." },
+                    { key: "C", text: "going to France on plane." },
+                    { key: "D", text: "by plane to France." }
+                ],
+                correctKey: "A",
+                translation: "Cô ấy đang bay đến nước Pháp.",
+                analysis: [
+                    "A. going to France by plane: Đang đi đến Pháp bằng máy bay (Chính xác cách dùng giới từ).",
+                    "B. flying to France with plane: Trùng lặp động từ gốc kèm giới từ sai quy ước 'with'.",
+                    "C. going to France on plane: Sai giới từ chỉ loại hình phương tiện giao thông tổng quát.",
+                    "D. by plane to France: Câu thiếu mất thành phần động từ di chuyển chính đứng sau to-be."
+                ],
+                whyCorrect: "Hành động di chuyển bằng đường hàng không 'fly to [địa danh]' được diễn đạt bằng cụm từ chỉ phương tiện phổ thông tương đương: 'go to [địa danh] + by plane'.",
+                whyWrong: "B, C dùng sai giới từ quy chuẩn phương tiện giao thông; D viết thiếu động từ cốt lõi."
+            },
+            {
+                id: 94,
+                question: "He is able to speak English to his teacher.<br>→ She can........................................................................................................",
+                choices: [
+                    { key: "A", text: "speak English to his teacher." },
+                    { key: "B", text: "speaks English to his teacher." },
+                    { key: "C", text: "to speak English to his teacher." },
+                    { key: "D", text: "speaking English to his teacher." }
+                ],
+                correctKey: "A",
+                translation: "Anh ấy có khả năng nói tiếng Anh với giáo viên của mình. (Đề bài cho sẵn mồi đổi ngôi thành 'She can')",
+                analysis: [
+                    "A. speak English to his teacher: Có thể nói tiếng Anh (Đúng vì sau động từ khuyết thiếu can dùng động từ nguyên thể).",
+                    "B. speaks English...: Sai vì động từ thêm đuôi 's' sau động từ khuyết thiếu.",
+                    "C. to speak English...: Thừa giới từ 'to' vi phạm quy tắc động từ trợ năng.",
+                    "D. speaking English...: Dùng sai động từ chia đuôi '-ing'."
+                ],
+                whyCorrect: "Diễn tả năng lực, khả năng thực hiện hành động: Cấu trúc năng lực 'be able to + V-inf' đổi thành từ khuyết thiếu tương đương ngắn gọn 'can + V-inf'.",
+                whyWrong: "Các phương án B, C, D đều vi phạm quy tắc chia động từ sau các trợ động từ khuyết thiếu trong tiếng Anh."
+            },
+            {
+                id: 95,
+                question: "We have to keep our school clean, green and attractive.<br>→ It’s our duty...................................................................................................",
+                choices: [
+                    { key: "A", text: "to keep our school clean, green and attractive." },
+                    { key: "B", text: "keeping our school clean, green and attractive." },
+                    { key: "C", text: "keep our school clean, green and attractive." },
+                    { key: "D", text: "that keep our school clean, green and attractive." }
+                ],
+                correctKey: "A",
+                translation: "Chúng tôi phải giữ gìn trường học luôn sạch, xanh và lôi cuốn.",
+                analysis: [
+                    "A. to keep our school clean...: Nhiệm vụ của chúng tôi là phải giữ gìn (Đúng cấu trúc bổ ngữ danh từ).",
+                    "B. keeping our school...: Sai dạng chia động từ đuôi -ing sau cụm từ danh từ chỉ nghĩa vụ.",
+                    "C. keep our school...: Thiếu từ nối kết cấu 'to' liên kết.",
+                    "D. that keep our school...: Sai cấu trúc mệnh đề quan hệ/mệnh đề danh ngữ."
+                ],
+                whyCorrect: "Biến đổi câu chỉ nghĩa vụ bắt buộc làm gì: Cấu trúc 'S + have to + V' chuyển đổi tương đương sang mẫu câu khẳng định tính trách nhiệm: 'It's one's duty + to + V-inf'.",
+                whyWrong: "B, C chia từ sai dạng quy định; D lập cú pháp lỗi không có nghĩa hoàn chỉnh."
+            },
+            {
+                id: 96,
+                question: "The children love to play in the rain.<br>→ The children enjoy........................................................................................",
+                choices: [
+                    { key: "A", text: "playing in the rain." },
+                    { key: "B", text: "to play in the rain." },
+                    { key: "C", text: "play in the rain." },
+                    { key: "D", text: "played in the rain." }
+                ],
+                correctKey: "A",
+                translation: "Những đứa trẻ yêu thích việc chơi đùa dưới trời mưa.",
+                analysis: [
+                    "A. playing in the rain: Thích thú chơi dưới mưa (Đúng ngữ pháp sau enjoy).",
+                    "B. to play in the rain: Sai vì sau động từ 'enjoy' không bao giờ đi chung với động từ dạng to-V.",
+                    "C. play in the rain: Sai vì động từ giữ nguyên mẫu không chia.",
+                    "D. played in the rain: Sai vì chia động từ về thì quá khứ đơn."
+                ],
+                whyCorrect: "Dù động từ 'love' có thể đi với cả to-V và V-ing, nhưng quy định cố định sau động từ chỉ sự thưởng thức 'enjoy' bắt buộc phải dùng danh động từ dạng 'V-ing'.",
+                whyWrong: "B, C, D đều vi phạm quy tắc chia loại động từ theo sau từ chỉ cảm xúc enjoy."
+            },
+            {
+                id: 97,
+                question: "Let’s go to the post office<br>→ Shall............................................................................................................. ?",
+                choices: [
+                    { key: "A", text: "we go to the post office?" },
+                    { key: "B", text: "we going to the post office?" },
+                    { key: "C", text: "we to go to the post office?" },
+                    { key: "D", text: "I go to the post office?" }
+                ],
+                correctKey: "A",
+                translation: "Chúng ta hãy cùng đi đến bưu điện đi.",
+                analysis: [
+                    "A. we go to the post office?: Chúng ta cùng đi chứ? (Chuẩn câu hỏi gợi ý số nhiều).",
+                    "B. we going to...: Sai vì chia hành động đuôi -ing sau động từ khuyết thiếu gánh vị ngữ Shall.",
+                    "C. we to go to...: Thừa giới từ 'to' đứng trước động từ hành vi.",
+                    "D. I go to the post office?: Sai đối tượng giao tiếp vì 'Let's' bao gồm cả người nói và người nghe (we), không phải cá nhân 'I'."
+                ],
+                whyCorrect: "Tương đồng mẫu câu đề xuất rủ rê tập thể cùng thực hiện hành vi: Cấu trúc lệnh 'Let's + V-inf' viết lại bằng câu nghi vấn 'Shall we + V-inf?'.",
+                whyWrong: "B, C lỗi chia loại từ hành động; D dùng sai đại từ nhân xưng chỉ đối tượng cốt lõi."
+            },
+            {
+                id: 98,
+                question: "Would you like some bananas?<br>→ Do you..........................................................................................................",
+                choices: [
+                    { key: "A", text: "want some bananas?" },
+                    { key: "B", text: "like some bananas?" },
+                    { key: "C", text: "would some bananas?" },
+                    { key: "D", text: "want any bananas?" }
+                ],
+                correctKey: "A",
+                translation: "Bạn có muốn dùng một vài quả chuối không?",
+                analysis: [
+                    "A. want some bananas?: Bạn có muốn chuối không? (Chuẩn ngữ nghĩa đổi từ lịch sự sang thông thường).",
+                    "B. like some bananas?: Câu hỏi 'Do you like...?' dùng hỏi sở thích chung chung lâu dài, không dùng hỏi lời mời trực tiếp vật phẩm ngay lúc này.",
+                    "C. would some bananas?: Lỗi ngữ pháp nghiêm trọng trợ động từ khuyết thiếu đứng sau trợ động từ do.",
+                    "D. want any bananas?: Trong câu mời mọc trực tiếp giữ nguyên sắc thái mong muốn, người ta ưu tiên dùng 'some' hơn là 'any'."
+                ],
+                whyCorrect: "Lời mời hoặc hỏi nhu cầu vật phẩm: Cấu trúc trang nhã 'Would you like + Something?' chuyển sang mẫu câu thông tục, thân mật dùng trợ động từ hiện tại 'Do you want + Something?'.",
+                whyWrong: "B sai bản chất ngữ cảnh giao tiếp; C lỗi cú pháp nặng; D dùng sai từ định lượng lời mời."
+            },
+            {
+                id: 99,
+                question: "They are going to visit their friends next Sunday<br>→ They .............................................................................................................",
+                choices: [
+                    { key: "A", text: "intend to visit their friends next Sunday." },
+                    { key: "B", text: "intending to visit their friends next Sunday." },
+                    { key: "C", text: "intend visiting their friends next Sunday." },
+                    { key: "D", text: "will going to visit their friends next Sunday." }
+                ],
+                correctKey: "A",
+                translation: "Họ dự định sẽ đi thăm những người bạn của họ vào Chủ Nhật tới.",
+                analysis: [
+                    "A. intend to visit their friends next Sunday: Họ có ý định đi thăm (Đúng mẫu cấu trúc gốc).",
+                    "B. intending to...: Câu bị thiếu trợ động từ to-be đứng trước nếu muốn lập thì tiếp diễn.",
+                    "C. intend visiting...: Sai cấu trúc vì sau động từ intend phải dùng dạng động từ to-V.",
+                    "D. will going to...: Lỗi ngữ pháp nghiêm trọng do kết hợp sai lệch hai từ chỉ tương lai với nhau."
+                ],
+                whyCorrect: "Mối liên hệ tương hỗ tương lai dự liệu: Cấu trúc tương lai gần hoạch định 'be going to + V' đồng nghĩa viết lại bằng động từ chỉ dự định tâm lý 'intend to + V-inf'.",
+                whyWrong: "B viết thiếu trợ động từ cốt lõi; C chia sai dạng động từ đi sau; D lỗi cấu trúc ngữ pháp đúp."
+            },
+            {
+                id: 100,
+                question: "I join the swimming class on Mondays.<br>→ I take ............................................................................................................",
+                choices: [
+                    { key: "A", text: "part in the swimming class on Mondays." },
+                    { key: "B", text: "place in the swimming class on Mondays." },
+                    { key: "C", text: "part on the swimming class on Mondays." },
+                    { key: "D", text: "role in the swimming class on Mondays." }
+                ],
+                correctKey: "A",
+                translation: "Tôi tham gia vào lớp học bơi lội vào các ngày thứ Hai hàng tuần.",
+                analysis: [
+                    "A. part in the swimming class on Mondays: Tham gia vào (Đúng cụm từ cố định).",
+                    "B. place in...: Cụm từ 'take place' mang nghĩa là diễn ra, xảy ra (dùng cho sự kiện, sai ngữ cảnh con người).",
+                    "C. part on...: Sai giới từ liên kết (phải dùng giới từ 'in').",
+                    "D. role in...: Cụm 'take role in' dịch nghĩa là đóng vai trò trong việc gì, không sát nghĩa hành vi tham gia học tập."
+                ],
+                whyCorrect: "Chuyển đổi từ đồng nghĩa cụm từ (Collocations): Động từ hành động kết nối tập thể 'join + Something' bằng cụm thành ngữ tương đương 'take part in + Something'.",
+                whyWrong: "B đổi sai lớp ý nghĩa từ vựng sự kiện; C dùng sai giới từ; D dịch sai bản chất hành vi tham gia."
+            }
+        ];
+
+        // Thuật toán xáo trộn vị trí mảng Fisher-Yates để đảm bảo tính ngẫu nhiên cho A, B, C, D mỗi lần tải trang
+        function shuffleOptions(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Tạo mảng dữ liệu đã xử lý trộn ngẫu nhiên phương án
+        const compiledQuizData = dataset.map(item => {
+            let optionsClone = [...item.choices];
+            shuffleOptions(optionsClone);
+            return { ...item, choices: optionsClone };
+        });
+
+        // Đối tượng theo dõi lưu trạng thái bài thi của học sinh
+        let currentAnswersStatus = {};
+
+        // Hàm render giao diện bài thi ra DOM
+        function buildQuizInterface() {
+            const container = document.getElementById("quiz-dynamic-injector");
+            container.innerHTML = "";
+
+            compiledQuizData.forEach((q, idx) => {
+                const card = document.createElement("div");
+                card.className = "quiz-card";
+                card.id = `quiz-node-${q.id}`;
+
+                // Tạo tiêu đề câu hỏi
+                const header = document.createElement("div");
+                header.className = "question-header";
+                header.innerHTML = `<span class="index-badge">Câu ${q.id}</span> <div>${q.question}</div>`;
+                card.appendChild(header);
+
+                // Khối chứa các nút bấm
+                const stack = document.createElement("div");
+                stack.className = "answers-stack";
+
+                q.choices.forEach(opt => {
+                    const btn = document.createElement("button");
+                    btn.className = "answer-button";
+                    btn.innerText = `${opt.key}. ${opt.text}`;
+                    btn.onclick = () => processUserSelection(q.id, opt.key, btn);
+                    stack.appendChild(btn);
+                });
+
+                card.appendChild(stack);
+
+                // Khối giải thích ẩn bên dưới
+                const expPanel = document.createElement("div");
+                expPanel.className = "explanation-panel";
+                expPanel.id = `explanation-node-${q.id}`;
+                
+                let analysisListHtml = q.analysis.map(text => `<li>• ${text}</li>`).join('');
+
+                expPanel.innerHTML = `
+                    <h4>💡 Giải Thích Chi Tiết Từ Ms Lê Hằng English:</h4>
+                    <div class="explanation-body">
+                        <strong>1. Dịch nghĩa câu hỏi gốc ban đầu:</strong><br>
+                        <i>"${q.translation}"</i><br><br>
+                        <strong>2. Liệt kê phân tích ngữ nghĩa 4 lựa chọn:</strong>
+                        <ul>${analysisListHtml}</ul>
+                        <strong>3. Vì sao đáp án đúng chuẩn xác:</strong><br>
+                        ${q.whyCorrect}<br><br>
+                        <strong>4. Tại sao 3 đáp án còn lại hoàn toàn SAI:</strong><br>
+                        ${q.whyWrong}
+                    </div>
+                `;
+                card.appendChild(expPanel);
+                container.appendChild(card);
+            });
+        }
+
+        // Xử lý logic kiểm tra kết quả ngay lập tức khi học sinh click lựa chọn phương án
+        function processUserSelection(questionId, selectedKey, buttonRef) {
+            // Khóa câu hỏi này lại nếu đã thực hiện chọn trước đó
+            if (currentAnswersStatus[questionId] !== undefined) return;
+
+            const originalQuestionObject = compiledQuizData.find(item => item.id === questionId);
+            const parentCardNode = document.getElementById(`quiz-node-${questionId}`);
+            const siblingButtons = parentCardNode.querySelectorAll(".answer-button");
+
+            if (selectedKey === originalQuestionObject.correctKey) {
+                // Thao tác khi chọn ĐÚNG
+                buttonRef.classList.add("state-correct");
+                triggerSound('correct');
+                deployConfettiEffects();
+                currentAnswersStatus[questionId] = true;
+            } else {
+                // Thao tác khi chọn SAI
+                buttonRef.classList.add("state-wrong");
+                parentCardNode.classList.add("shake-node");
+                triggerSound('wrong');
+                setTimeout(() => parentCardNode.classList.remove("shake-node"), 400);
+                currentAnswersStatus[questionId] = false;
+
+                // Tự động tìm và tô xanh hiển thị đáp án đúng để học sinh đối chiếu học tập học thuật
+                siblingButtons.forEach(btn => {
+                    const cleanText = btn.innerText.substring(3).trim(); 
+                    const mappedOption = originalQuestionObject.choices.find(o => o.text === cleanText);
+                    if (mappedOption && mappedOption.key === originalQuestionObject.correctKey) {
+                        btn.classList.add("state-correct");
+                    }
+                });
+            }
+
+            // HIỂN THỊ LẬP TỨC KHUNG GIẢI THÍCH CHI TIẾT DƯỚI CÂU HỎI
+            document.getElementById(`explanation-node-${questionId}`).style.display = "block";
+        }
+
+        // Tính toán tổng điểm toàn diện và đưa ra lời phê bình/khen ngợi động viên từ Ms Lê Hằng
+        function evaluateQuizTotal() {
+            const totalQuestionsCount = compiledQuizData.length;
+            let correctAnswersCount = 0;
+
+            for (let key in currentAnswersStatus) {
+                if (currentAnswersStatus[key] === true) {
+                    correctAnswersCount++;
+                }
+            }
+
+            const successRatioPercentage = (correctAnswersCount / totalQuestionsCount) * 100;
+            let finalFeedbackMessageText = "";
+
+            if (successRatioPercentage < 50) {
+                finalFeedbackMessageText = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! ❤️";
+            } else if (successRatioPercentage >= 60 && successRatioPercentage <= 80) {
+                finalFeedbackMessageText = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! 🌟";
+            } else {
+                finalFeedbackMessageText = "Làm tốt lắm, con cố gắng ring điểm 10 ở lần sau nha! 🏆🎉";
+                deployConfettiEffects(); 
+            }
+
+            // Ghi dữ liệu lên hộp thoại popup
+            document.getElementById("score-text-slot").innerText = `${correctAnswersCount} / ${totalQuestionsCount}`;
+            document.getElementById("advice-text-slot").innerText = finalFeedbackMessageText;
+            document.getElementById("score-modal-mask").style.display = "flex";
+        }
+
+        // Làm lại bài thi từ đầu, tự động xáo trộn lại đáp án ngẫu nhiên mới
+        function restartQuizEngine() {
+            document.getElementById("score-modal-mask").style.display = "none";
+            currentAnswersStatus = {};
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Tiến hành xáo trộn lại một chu kỳ mới
+            compiledQuizData.forEach(item => {
+                shuffleOptions(item.choices);
+            });
+            buildQuizInterface();
+        }
+
+        // --- CƠ CHẾ HIỆU ỨNG PHÁO GIẤY CONFETTI QUA CANVAS ---
+        const canvasNode = document.getElementById("canvas-confetti");
+        const canvasContext = canvasNode.getContext("2d");
+        let confettiArray = [];
+        let animationFrameReference = null;
+
+        function adaptCanvasBoundaries() {
+            canvasNode.width = window.innerWidth;
+            canvasNode.height = window.innerHeight;
+        }
+        window.addEventListener('resize', adaptCanvasBoundaries);
+        adaptCanvasBoundaries();
+
+        function createConfettiElement() {
+            return {
+                x: Math.random() * canvasNode.width,
+                y: Math.random() * canvasNode.height - canvasNode.height,
+                dimension: Math.random() * 8 + 6,
+                paletteColor: ['#e74c3c', '#3498db', '#f1c40f', '#2ecc71', '#e67e22', '#9b59b6'][Math.floor(Math.random() * 6)],
+                deltaX: Math.random() * 4 - 2,
+                deltaY: Math.random() * 5 + 4,
+                angleRotation: Math.random() * 360,
+                stepRotation: Math.random() * 4 - 2
+            };
+        }
+
+        function renderConfettiLoop() {
+            canvasContext.clearRect(0, 0, canvasNode.width, canvasNode.height);
+            confettiArray.forEach((piece, index) => {
+                piece.y += piece.deltaY;
+                piece.x += piece.deltaX;
+                piece.angleRotation += piece.stepRotation;
+
+                canvasContext.save();
+                canvasContext.translate(piece.x, piece.y);
+                canvasContext.rotate(piece.angleRotation * Math.PI / 180);
+                canvasContext.fillStyle = piece.paletteColor;
+                canvasContext.fillRect(-piece.dimension / 2, -piece.dimension / 2, piece.dimension, piece.dimension);
+                canvasContext.restore();
+
+                if (piece.y > canvasNode.height) {
+                    confettiArray.splice(index, 1);
+                }
+            });
+
+            if (confettiArray.length > 0) {
+                animationFrameReference = requestAnimationFrame(renderConfettiLoop);
+            } else {
+                cancelAnimationFrame(animationFrameReference);
+                animationFrameReference = null;
+            }
+        }
+
+        function deployConfettiEffects() {
+            for (let i = 0; i < 90; i++) {
+                confettiArray.push(createConfettiElement());
+            }
+            if (!animationFrameReference) {
+                renderConfettiLoop();
+            }
+        }
+
+        // Tự động khởi chạy kết xuất giao diện khi tài liệu tải hoàn thành
+        window.onload = buildQuizInterface;
+    </script>
+</body>
+</html>
